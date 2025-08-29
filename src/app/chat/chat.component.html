@@ -1,0 +1,22 @@
+<div class="container py-4">
+  <h1 class="h3 mb-3">Live Chat</h1>
+
+  <!-- Message Input Field -->
+  <form (ngSubmit)="send()" class="d-flex gap-2">
+    <input [(ngModel)]="message" name="message" placeholder="Type a message…" class="form-control" autocomplete="off">
+    <button class="btn btn-primary" type="submit" [disabled]="!message.trim()">Send</button>
+  </form>
+
+  <!-- Message Input Field -->
+  <ul class="list-group mt-3">
+    <li *ngFor="let m of messages; trackBy: trackByTs"
+        class="list-group-item d-flex justify-content-between align-items-center">
+      <div class="row-line">
+        <span class="username">{{ m.id || 'User' }}:</span>
+        <span class="message-text">{{ m.text }}</span>
+        <small class="text-muted">{{ m.ts | date:'shortTime' }}</small>
+      </div>
+    </li>
+  </ul>
+</div>
+
